@@ -165,6 +165,11 @@ virtualSelectInput <- function(inputId,
       ...
     ))
   )
+  disabled_options <- data$config[["disabledOptions"]]
+  if (length(disabled_options) == 1L && is.atomic(disabled_options) &&
+      !is.logical(disabled_options) && !is.na(disabled_options)) {
+    data$config[["disabledOptions"]] <- I(disabled_options)
+  }
   data <- toJSON(data, auto_unbox = TRUE, json_verbatim = TRUE)
   if (isTRUE(html))
     data <- HTML(data)
