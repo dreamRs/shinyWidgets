@@ -23,8 +23,7 @@ textInputIcon(
 \item{value}{Initial value.}
 
 \item{placeholder}{A character string giving the user a hint as to what can
-be entered into the control. Internet Explorer 8 and 9 do not support this
-option.}
+be entered into the control.}
 
 \item{icon}{An \code{\link[shiny:icon]{shiny::icon()}} (or equivalent) or a \code{list}, containing \code{icon}s
 or text, to be displayed on the right or left of the text input.}
