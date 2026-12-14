@@ -85,11 +85,6 @@ attachShinyWidgetsDep <- function(tag, widget = NULL, extra_deps = NULL) {
         dependencies,
         html_dependency_nouislider()
       )
-    } else if (widget == "airdatepicker") {
-      dependencies <- list(
-        dependencies,
-        html_dependency_airdatepicker()
-      )
     }
     dependencies <- c(dependencies, extra_deps)
   } else {
@@ -389,7 +384,7 @@ html_dependency_picker <- function() {
 html_dependency_airdatepicker <- function() {
   htmlDependency(
     name = "air-datepicker",
-    version = "3.2.0",
+    version = "3.6.0",
     src = c(file = "packer"),
     package = "shinyWidgets",
     script = "air-datepicker.js"

@@ -157,8 +157,6 @@ airDatepickerInput <- function(inputId,
     several.ok = FALSE
   )
 
-  version <- getOption("air-datepicker", default = 3)
-
   todayButtonAsDate <- inherits(todayButton, c("Date", "POSIXt"))
   buttons <- character(0)
   if (isTRUE(clearButton))
@@ -181,7 +179,6 @@ airDatepickerInput <- function(inputId,
     language = toupper(language),
     options = c(dropNulls(list(
       autoClose = isTRUE(autoClose),
-      language = if (version < 3) language,
       timepicker = isTRUE(timepicker),
       startDate = startView,
       range = isTRUE(range),
@@ -259,22 +256,10 @@ airDatepickerInput <- function(inputId,
     )
   )
 
-  if (version < 3) {
-    attachDependencies(
-      x = attachShinyWidgetsDep(tagAir, "airdatepicker"),
-      value = htmlDependency(
-        name = paste0("air-datepicker-i18n-", language),
-        version = "2.2.3",
-        src = c(href = "shinyWidgets/air-datepicker2"),
-        script = sprintf("i18n/datepicker.%s.js", language)
-      ), append = TRUE
-    )
-  } else {
-    htmltools::attachDependencies(
-      x = tagAir,
-      value = html_dependency_airdatepicker()
-    )
-  }
+  htmltools::attachDependencies(
+    x = tagAir,
+    value = html_dependency_airdatepicker()
+  )
 }
 
 
