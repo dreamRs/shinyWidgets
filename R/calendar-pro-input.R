@@ -100,7 +100,7 @@ calendarProInput <- function(inputId,
   type <- match.arg(type)
   if (type == "multiple") {
     stopifnot(
-      "calendarProInput: when type='multiple', displayMonthsCount shoulb be between 2 and 12." = displayMonthsCount >= 2 | displayMonthsCount <= 12
+      "calendarProInput: when type='multiple', displayMonthsCount should be between 2 and 12." = displayMonthsCount >= 2 && displayMonthsCount <= 12
     )
   }
   parseValue <- if (isTRUE(parseValue)) {
@@ -114,9 +114,9 @@ calendarProInput <- function(inputId,
   } else {
     "calendarPro.raw"
   }
-  if (!is.null(selectionTimeMode)) {
+  if (!is.null(selectionTimeMode) && !is.null(value)) {
     if (is.null(selectedTime)) {
-      selectedTime <- format(value, format = "%H:%M")
+      selectedTime <- format(value[1], format = "%H:%M")
     } else {
       value <- as.POSIXct(paste(format(value, format = "%Y-%m-%d"), selectedTime))
     }
@@ -160,9 +160,9 @@ calendarProInput <- function(inputId,
       readonly = NA,
       placeholder = placeholder,
       value = if (!is.null(value)) {
-        if (type == "multiple") {
+        if (identical(mode, "multiple")) {
           paste(format(value, format = format), collapse = " \u2014 ")
-        } else if (type == "range") {
+        } else if (identical(mode, "multiple-ranged") && length(value) > 1) {
           paste(format(value[1], format = format), format(value[length(value)], format = format), sep = " \u2014 ")
         } else {
           format(value, format = format)

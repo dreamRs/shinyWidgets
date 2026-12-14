@@ -9,8 +9,9 @@ import dayjs from "dayjs";
 function changeToInputMonth(fmt) {
   return function(self) {
     if (!self.context.inputElement) return;
-    if (self.context.selectedMonth) {
-      var date = self.context.selectedYear + "-" + self.context.selectedMonth + "-01";
+    // selectedMonth va de 0 (janvier) à 11 : ne pas tester sa "vérité"
+    if (self.context.selectedMonth !== undefined && self.context.selectedMonth !== null) {
+      var date = new Date(self.context.selectedYear, self.context.selectedMonth, 1);
       self.context.inputElement.value = dayjs(date).format(fmt);
       //self.hide();
     } else {
@@ -23,7 +24,7 @@ function changeToInputYear(fmt) {
   return function(self) {
     if (!self.context.inputElement) return;
     if (self.context.selectedYear) {
-      var date = self.context.selectedYear + "01-01";
+      var date = new Date(self.context.selectedYear, 0, 1);
       self.context.inputElement.value = dayjs(date).format(fmt);
       //self.hide();
     } else {
@@ -75,7 +76,6 @@ function changeToInputRange(fmt) {
 function changeToInputMultiple(fmt) {
   return function(self) {
     if (!self.context.inputElement) return;
-    console.log(self);
     if (self.context.selectedDates[0]) {
       var fmtdates = self.context.selectedDates.map(x => {
         if (self.context?.selectedTime) {
@@ -152,11 +152,13 @@ $.extend(calendarProBinding, {
         }
       }
       calendar.set(options, {dates: true});
+      // l'état courant est dans calendar.context (comme dans updateValueOnChange)
+      var context = calendar.context || calendar;
       calendarProBinding.updateValue(el, {
-        selectedDates: calendar?.selectedDates,
-        selectedMonth: calendar?.selectedMonth,
-        selectedYear: calendar?.selectedYear,
-        selectedTime: calendar?.selectedTime
+        selectedDates: context?.selectedDates,
+        selectedMonth: context?.selectedMonth,
+        selectedYear: context?.selectedYear,
+        selectedTime: context?.selectedTime
       });
       $(el).trigger("change");
       if (calendar.selectionDatesMode == "multiple-ranged") {

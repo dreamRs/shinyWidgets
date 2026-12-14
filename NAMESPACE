@@ -146,68 +146,84 @@ export(virtualSelectInput)
 export(wNumbFormat)
 export(wbControls)
 export(wbOptions)
-importFrom(bslib,bs_dependency)
-importFrom(bslib,bs_dependency_defer)
-importFrom(bslib,is_bs_theme)
-importFrom(bslib,theme_version)
-importFrom(grDevices,col2rgb)
-importFrom(grDevices,rgb2hsv)
-importFrom(htmltools,HTML)
-importFrom(htmltools,as.tags)
-importFrom(htmltools,attachDependencies)
-importFrom(htmltools,css)
-importFrom(htmltools,doRenderTags)
-importFrom(htmltools,findDependencies)
-importFrom(htmltools,htmlDependencies)
-importFrom(htmltools,htmlDependency)
-importFrom(htmltools,htmlEscape)
-importFrom(htmltools,singleton)
-importFrom(htmltools,tag)
-importFrom(htmltools,tagAppendAttributes)
-importFrom(htmltools,tagAppendChild)
-importFrom(htmltools,tagAppendChildren)
-importFrom(htmltools,tagFunction)
-importFrom(htmltools,tagGetAttribute)
-importFrom(htmltools,tagList)
-importFrom(htmltools,tags)
-importFrom(htmltools,validateCssUnit)
+importFrom(bslib,
+  bs_dependency,
+  bs_dependency_defer,
+  is_bs_theme,
+  theme_version
+)
+importFrom(grDevices,
+  col2rgb,
+  rgb2hsv
+)
+importFrom(htmltools,
+  HTML,
+  as.tags,
+  attachDependencies,
+  css,
+  doRenderTags,
+  findDependencies,
+  htmlDependencies,
+  htmlDependency,
+  htmlEscape,
+  singleton,
+  tag,
+  tagAppendAttributes,
+  tagAppendChild,
+  tagAppendChildren,
+  tagFunction,
+  tagGetAttribute,
+  tagList,
+  tags,
+  validateCssUnit
+)
 importFrom(jsonlite,toJSON)
-importFrom(rlang,"%||%")
-importFrom(rlang,enexprs)
-importFrom(rlang,eval_tidy)
-importFrom(rlang,has_name)
-importFrom(rlang,is_bare_atomic)
-importFrom(rlang,is_list)
-importFrom(rlang,is_named)
-importFrom(rlang,is_null)
-importFrom(sass,sass)
-importFrom(sass,sass_file)
-importFrom(shiny,NS)
-importFrom(shiny,actionLink)
-importFrom(shiny,addResourcePath)
-importFrom(shiny,animationOptions)
-importFrom(shiny,getCurrentTheme)
-importFrom(shiny,getDefaultReactiveDomain)
-importFrom(shiny,icon)
-importFrom(shiny,insertUI)
-importFrom(shiny,is.reactive)
-importFrom(shiny,isolate)
-importFrom(shiny,observe)
-importFrom(shiny,observeEvent)
-importFrom(shiny,reactive)
-importFrom(shiny,reactiveValues)
-importFrom(shiny,reactiveValuesToList)
-importFrom(shiny,registerInputHandler)
-importFrom(shiny,restoreInput)
-importFrom(shiny,runApp)
-importFrom(shiny,selectizeInput)
-importFrom(shiny,shinyAppDir)
-importFrom(shiny,shinyAppFile)
-importFrom(shiny,singleton)
-importFrom(shiny,sliderInput)
-importFrom(shiny,updateSelectizeInput)
-importFrom(stats,aggregate)
-importFrom(stats,as.formula)
-importFrom(stats,setNames)
-importFrom(utils,modifyList)
-importFrom(utils,packageVersion)
+importFrom(rlang,
+  "%||%",
+  enexprs,
+  eval_tidy,
+  has_name,
+  is_bare_atomic,
+  is_list,
+  is_named,
+  is_null
+)
+importFrom(sass,
+  sass,
+  sass_file
+)
+importFrom(shiny,
+  NS,
+  actionLink,
+  addResourcePath,
+  animationOptions,
+  getCurrentTheme,
+  getDefaultReactiveDomain,
+  icon,
+  insertUI,
+  is.reactive,
+  isolate,
+  observe,
+  observeEvent,
+  reactive,
+  reactiveValues,
+  reactiveValuesToList,
+  registerInputHandler,
+  restoreInput,
+  runApp,
+  selectizeInput,
+  shinyAppDir,
+  shinyAppFile,
+  singleton,
+  sliderInput,
+  updateSelectizeInput
+)
+importFrom(stats,
+  aggregate,
+  as.formula,
+  setNames
+)
+importFrom(utils,
+  modifyList,
+  packageVersion
+)

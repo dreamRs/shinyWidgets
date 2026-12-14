@@ -129,7 +129,10 @@ ui <- fluidPage(
       calendarProInput(
         inputId = "cal10",
         label = "Datetime range selection (with default):",
-        value = as.POSIXct(paste(Sys.Date(), "9:00")),
+        value = c(
+          as.POSIXct(paste(Sys.Date(), "9:00")),
+          as.POSIXct(paste(Sys.Date() + 2, "9:00"))
+        ),
         selectionTimeMode = 24,
         mode = "multiple-ranged",
         placeholder = "Select date and time",
