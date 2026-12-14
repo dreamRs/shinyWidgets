@@ -71,7 +71,7 @@
       return(NULL)
     if (identical(data$selectedDates[[1]], "NULL"))
       return(NULL)
-    if (!is.null(data$selectedTime) & !identical(data$selectedDates[[1]], "NULL")) {
+    if (!is.null(data$selectedTime) && !identical(data$selectedDates[[1]], "NULL")) {
       fmt <- if (grepl(pattern = "(A|P)M", x = data$selectedTime)) {
         "%Y-%m-%d %I:%M %p"
       } else {

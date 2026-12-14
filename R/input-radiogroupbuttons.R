@@ -50,7 +50,7 @@ radioGroupButtons <- function(inputId,
   direction <- match.arg(arg = direction, choices = c("horizontal", "vertical"))
 
   divClass <- if (individual) "" else "btn-group"
-  if (!individual & direction == "vertical") {
+  if (!individual && direction == "vertical") {
     divClass <- paste0(divClass, "-vertical")
   }
   if (isTRUE(justified)) {

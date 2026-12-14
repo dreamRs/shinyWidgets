@@ -36,7 +36,7 @@ checkboxGroupButtons <- function(inputId,
   direction <- match.arg(arg = direction, choices = c("horizontal", "vertical"))
 
   divClass <- if (individual) "" else "btn-group"
-  if (!isTRUE(individual) & direction == "vertical") {
+  if (!isTRUE(individual) && direction == "vertical") {
     divClass <- paste0(divClass, "-vertical")
   }
   if (isTRUE(justified)) {

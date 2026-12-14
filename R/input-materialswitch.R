@@ -64,7 +64,7 @@ materialSwitch <- function(inputId,
     # class = "material-switch",
     tags$div(
       class = "material-switch",
-      if (!is.null(label) & !right) {
+      if (!is.null(label) && !right) {
         tags$label(
           `for` = inputId,
           label,
@@ -78,7 +78,7 @@ materialSwitch <- function(inputId,
         class = paste0("label-", status),
         class = paste0("bg-", status)
       ),
-      if (!is.null(label) & right) {
+      if (!is.null(label) && right) {
         tags$label(
           `for` = inputId,
           label,

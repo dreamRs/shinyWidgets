@@ -55,7 +55,7 @@ colorSelectorInput <- function(inputId,
   choices <- choicesWithNames(choices)
   if (!is.null(selected) && length(selected) > 1)
     stop("selected must be length 1")
-  if (is.null(selected) & mode == "radio")
+  if (is.null(selected) && mode == "radio")
     selected <- firstChoice(choices)
   tagCS <- htmltools::tags$div(
     class = "shiny-input-container shiny-input-container-inline form-group sw-color-selector-input",

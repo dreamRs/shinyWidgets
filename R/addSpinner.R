@@ -81,7 +81,7 @@ addSpinner <- function(output, spin = "double-bounce", color = "#112446") {
       "fading-circle", "double-bounce", "dots", "cube"
     )
   )
-  alea <- paste(sample(letters, 12, T), collapse = "")
+  alea <- paste(sample(letters, 12, TRUE), collapse = "")
   if (spin == "circle") {
     tagSpin <- tags$div(
       tags$style(

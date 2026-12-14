@@ -269,7 +269,7 @@ updatePickerInput <- function (session = getDefaultReactiveDomain(),
 #'
 #' @noRd
 pickerSelectOptions <- function(choices, selected = NULL, choicesOpt = NULL, maxOptGroup = NULL) {
-  if (is.null(choicesOpt) & is.null(maxOptGroup)) {
+  if (is.null(choicesOpt) && is.null(maxOptGroup)) {
     return(selectOptions(choices, selected))
   }
   if (is.null(choicesOpt))

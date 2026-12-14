@@ -142,7 +142,7 @@ awesomeRadio <- function(inputId,
       label_input(inputId, label),
       style = "margin-bottom: 5px;"
     ),
-    if (!is.null(label) & !inline) tags$div(style = "height: 7px;"),
+    if (!is.null(label) && !inline) tags$div(style = "height: 7px;"),
     generateAwesomeRadio(inputId, choices, selected, inline, status, checkbox)
   )
   # Dep

@@ -376,8 +376,7 @@ airMonthpickerInput <- function(inputId, label = NULL, value = NULL, ...) {
     )
   )
   tag_air <- do.call(airDatepickerInput, args)
-  tag_air$attribs$class <- "form-group shiny-input-container sw-air-monthpicker-input"
-  return(tag_air)
+  replace_class(tag_air, "sw-air-datepicker-input", "sw-air-monthpicker-input")
 }
 
 
@@ -404,8 +403,7 @@ airYearpickerInput <- function(inputId, label = NULL, value = NULL, ...) {
     )
   )
   tag_air <- do.call(airDatepickerInput, args)
-  tag_air$attribs$class <- "form-group shiny-input-container sw-air-yearpicker-input"
-  return(tag_air)
+  replace_class(tag_air, "sw-air-datepicker-input", "sw-air-yearpicker-input")
 }
 
 

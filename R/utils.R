@@ -219,7 +219,7 @@ to_dayjs_fmt <- function(fmt) {
     "%I" = "hh",
     "%M" = "mm",
     "%S" = "ss",
-    "%R" = "Z"
+    "%R" = "HH:mm"
   )
   for (i in seq_along(ref)) {
     fmt <- gsub(pattern = names(ref)[i], replacement = ref[[i]], x = fmt, fixed = TRUE)
@@ -227,3 +227,15 @@ to_dayjs_fmt <- function(fmt) {
   return(fmt)
 }
 
+
+
+# Replace a CSS class in the class attribute of a tag, keeping the others
+replace_class <- function(tag, old, new) {
+  classes <- unlist(strsplit(paste(tag$attribs$class, collapse = " "), split = " +"))
+  classes <- classes[nzchar(classes)]
+  classes[classes == old] <- new
+  if (!new %in% classes)
+    classes <- c(classes, new)
+  tag$attribs$class <- paste(unique(classes), collapse = " ")
+  tag
+}

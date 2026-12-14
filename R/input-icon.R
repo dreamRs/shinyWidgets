@@ -281,9 +281,9 @@ markup_input_group <- function(icon, side = c("left", "right"), theme_func = NUL
   side <- match.arg(side)
   if (is.null(icon))
     return(NULL)
-  if (inherits(icon, "shiny.tag") & side == "right")
+  if (inherits(icon, "shiny.tag") && side == "right")
     return(NULL)
-  if (!inherits(icon, "shiny.tag") & length(icon) < 2)
+  if (!inherits(icon, "shiny.tag") && length(icon) < 2)
     icon <- c(icon, list(NULL))
   if (!inherits(icon, "shiny.tag"))
     icon <- icon[which(side == c("left", "right"))]

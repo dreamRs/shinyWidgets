@@ -223,7 +223,7 @@ updateCalendarPro <- function(inputId,
     selectionDatesMode = mode,
     ...
   )
-  if (inherits(value, "POSIXt") & is.null(options$selectedTime))
+  if (inherits(value, "POSIXt") && is.null(options$selectedTime))
     options$selectedTime <- format(value, format = "%H:%M")
   if (!is.null(options$disableWeekdays))
     options$disableWeekdays <- list1(options$disableWeekdays)

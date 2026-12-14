@@ -232,6 +232,8 @@ updateNoUiSliderInput <- function(session = getDefaultReactiveDomain(),
     range <- NULL
     warning("'range' must be of length 2, value will be ignored.")
   }
+  if (!is.null(label))
+    label <- doRenderTags(label)
   message <- dropNulls(list(
     label = label,
     value = value,

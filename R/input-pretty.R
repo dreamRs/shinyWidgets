@@ -39,7 +39,7 @@ prettySwitch <- function(inputId,
   inputTag <- tags$input(id = inputId, type = "checkbox")
   if (!is.null(value) && value)
     inputTag$attribs$checked <- "checked"
-  if (fill & slim)
+  if (fill && slim)
     message("slim = TRUE & fill = TRUE don't work well together.")
   switchTag <- tags$div(
     class = "form-group shiny-input-container sw-pretty-switch-input",

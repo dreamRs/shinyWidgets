@@ -153,13 +153,13 @@ slimSelectInput <- function(inputId,
   is_html <- isTRUE(attr(choices, "html"))
   data <- dropNulls(list(
     data = if (inherits(choices, "AsIs")) {
-      if (!isTRUE(multiple) & isTRUE(allowDeselect)) {
+      if (!isTRUE(multiple) && isTRUE(allowDeselect)) {
         c(list(list(placeholder = TRUE, text = placeholder, value = NULL)), list(as.list(choices)))
       } else {
         as.list(choices)
       }
     } else {
-      if (!isTRUE(multiple) & isTRUE(allowDeselect)) {
+      if (!isTRUE(multiple) && isTRUE(allowDeselect)) {
         c(list(list(placeholder = TRUE, text = placeholder, value = NULL)), make_slim_data(choicesWithNames(choices)))
       } else {
         make_slim_data(choicesWithNames(choices))
