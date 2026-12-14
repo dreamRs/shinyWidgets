@@ -16,6 +16,7 @@
 
 gallery_registry <- new.env()
 gallery_registry$pages <- list()
+gallery_registry$sessions <- 0
 
 gallery_categories <- c(
   "Choices",
@@ -80,7 +81,8 @@ gallery_example <- function(title,
 #' @param description One sentence presenting the widget(s).
 #' @param functions Functions demonstrated in the page.
 #' @param doc Name of the reference page on the package website.
-#' @param library Optional JavaScript library used: `list(name = , url = )`.
+#' @param library Optional library used: `list(name = , url = )`, add
+#'  `type = "css"` for a CSS-only library (default is JavaScript).
 #' @param ... Examples created with `gallery_example()`.
 gallery_page <- function(id,
                          title,
@@ -88,12 +90,16 @@ gallery_page <- function(id,
                          icon,
                          description,
                          functions,
+                         ...,
                          doc = NULL,
-                         library = NULL,
-                         ...) {
+                         library = NULL) {
+  # `...` must come before `doc` and `library`: otherwise the first example
+  # (an unnamed argument) would be matched to the first of these not provided
   category <- match.arg(category, gallery_categories)
   examples <- list(...)
   stopifnot(all(vapply(examples, inherits, logical(1), what = "gallery_example")))
+  if (!is.null(library))
+    stopifnot(is.list(library), is.character(library$name), is.character(library$url))
   if (!is.null(gallery_registry$pages[[id]]))
     warning("Gallery: page '", id, "' is defined twice", call. = FALSE)
   gallery_registry$pages[[id]] <- list(
@@ -260,7 +266,9 @@ page_ui <- function(page) {
             class = "btn btn-sm btn-outline-secondary",
             href = page$library$url,
             target = "_blank",
-            icon("js"), page$library$name
+            # CSS-only libraries get a CSS icon instead of the JS one
+            if (identical(page$library$type, "css")) icon("css3-alt") else icon("js"),
+            page$library$name
           )
         }
       )
@@ -432,7 +440,13 @@ gallery_server <- function(input, output, session) {
       for (id in example$value) {
         local({
           id_ <- id
-          output[[value_output_id(id_)]] <- renderPrint(input[[id_]])
+          output[[value_output_id(id_)]] <- renderPrint({
+            value <- input[[id_]]
+            # action buttons: print the number of clicks without the class attribute
+            if (inherits(value, "shinyActionButtonValue"))
+              value <- as.integer(value)
+            value
+          })
         })
       }
     }
@@ -443,9 +457,17 @@ gallery_server <- function(input, output, session) {
     bslib::nav_select(id = "gallery_nav", selected = input$gallery_goto)
   })
 
-  # when launched with shinyWidgetsGallery(), stop the app when the browser is closed
+  # when launched with shinyWidgetsGallery(), stop the app when the browser is closed:
+  # wait a few seconds so that a page reload (or another open tab) keeps the app running
   if (interactive()) {
-    session$onSessionEnded(shiny::stopApp)
+    gallery_registry$sessions <- gallery_registry$sessions + 1
+    session$onSessionEnded(function() {
+      gallery_registry$sessions <- gallery_registry$sessions - 1
+      later::later(function() {
+        if (gallery_registry$sessions < 1)
+          shiny::stopApp()
+      }, delay = 5)
+    })
   }
 }
 

@@ -128,28 +128,34 @@ gallery_page(
 
   gallery_example(
     title = "Control from server",
+    description = "The menu's id is the id of the tag it is attached to, followed by '_dropmenu': here 'dm_target_dropmenu'.",
     ui = function() {
       tagList(
         dropMenu(
-          actionButton(inputId = "dropmenu_server", label = "Controlled menu"),
+          actionButton(inputId = "dm_target", label = "Controlled menu"),
           "Only closeable from the server",
+          placement = "top",
           hideOnClick = FALSE
         ),
-        actionButton(inputId = "dropmenu_server_show", label = "Show"),
-        actionButton(inputId = "dropmenu_server_hide", label = "Hide"),
-        actionButton(inputId = "dropmenu_server_disable", label = "Disable")
+        actionButton(inputId = "dm_show", label = "Show"),
+        actionButton(inputId = "dm_hide", label = "Hide"),
+        actionButton(inputId = "dm_disable", label = "Disable"),
+        actionButton(inputId = "dm_enable", label = "Enable")
       )
     },
-    value = "dropmenu_server_dropmenu",
+    value = "dm_target_dropmenu",
     server = function(input, output, session) {
-      observeEvent(input$dropmenu_server_show, {
-        showDropMenu(id = "dropmenu_server_dropmenu")
+      observeEvent(input$dm_show, {
+        showDropMenu(id = "dm_target_dropmenu")
       })
-      observeEvent(input$dropmenu_server_hide, {
-        hideDropMenu(id = "dropmenu_server_dropmenu")
+      observeEvent(input$dm_hide, {
+        hideDropMenu(id = "dm_target_dropmenu")
       })
-      observeEvent(input$dropmenu_server_disable, {
-        disableDropMenu(id = "dropmenu_server_dropmenu")
+      observeEvent(input$dm_disable, {
+        disableDropMenu(id = "dm_target_dropmenu")
+      })
+      observeEvent(input$dm_enable, {
+        enableDropMenu(id = "dm_target_dropmenu")
       })
     }
   )

@@ -13,7 +13,7 @@ gallery_page(
     "prettySwitch()", "prettyToggle()", "updatePrettyCheckboxGroup()"
   ),
   doc = "prettyCheckbox",
-  library = list(name = "pretty-checkbox", url = "https://lokesh-coder.github.io/pretty-checkbox/"),
+  library = list(name = "pretty-checkbox", url = "https://lokesh-coder.github.io/pretty-checkbox/", type = "css"),
 
   gallery_example(
     title = "Checkbox",
@@ -170,7 +170,7 @@ gallery_page(
     "updateAwesomeCheckboxGroup()", "updateAwesomeRadio()"
   ),
   doc = "awesomeCheckbox",
-  library = list(name = "awesome-bootstrap-checkbox", url = "https://github.com/flatlogic/awesome-bootstrap-checkbox"),
+  library = list(name = "awesome-bootstrap-checkbox", url = "https://github.com/flatlogic/awesome-bootstrap-checkbox", type = "css"),
 
   gallery_example(
     title = "Checkbox",
@@ -316,14 +316,13 @@ gallery_page(
   ),
 
   gallery_example(
-    title = "Individual buttons, vertical",
+    title = "Individual buttons",
     ui = function() {
       checkboxGroupButtons(
         inputId = "cgb_vertical",
         label = "Toppings:",
         choices = c("Cheese", "Mushrooms", "Onions", "Pepperoni"),
         individual = TRUE,
-        direction = "vertical",
         status = "success",
         checkIcon = list(yes = icon("check"))
       )
@@ -427,14 +426,13 @@ gallery_page(
   ),
 
   gallery_example(
-    title = "Individual buttons, vertical",
+    title = "Individual buttons",
     ui = function() {
       radioGroupButtons(
         inputId = "rgb_vertical",
         label = "Plan:",
         choices = c("Free", "Pro", "Enterprise"),
         individual = TRUE,
-        direction = "vertical",
         status = "success",
         checkIcon = list(yes = icon("check"))
       )

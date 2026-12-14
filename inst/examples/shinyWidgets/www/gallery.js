@@ -111,6 +111,23 @@
     }
   });
 
+  // a page selected from the server (nav_select) opens its menu in the navbar:
+  // close it once the page is displayed
+  document.addEventListener("shown.bs.tab", function() {
+    document.querySelectorAll(".navbar .dropdown-menu.show").forEach(function(menu) {
+      var dropdown = menu.closest(".dropdown");
+      var toggle = dropdown && dropdown.querySelector("[data-bs-toggle='dropdown']");
+      if (toggle && window.bootstrap && bootstrap.Dropdown) {
+        bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+      }
+      menu.classList.remove("show");
+      if (toggle) {
+        toggle.classList.remove("show");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
   document.addEventListener("DOMContentLoaded", highlightAll);
   // content can also be added later (e.g. renderUI)
   if (window.jQuery) {

@@ -10,7 +10,7 @@ gallery_page(
   description = "Action and download buttons with many styles, colors and sizes.",
   functions = c("actionBttn()", "downloadBttn()"),
   doc = "actionBttn",
-  library = list(name = "bttn.css", url = "https://bttn.surge.sh/"),
+  library = list(name = "bttn.css", url = "https://bttn.surge.sh/", type = "css"),
 
   gallery_example(
     title = "Styles",
