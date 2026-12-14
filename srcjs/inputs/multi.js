@@ -64,17 +64,14 @@ $.extend(multiInputBinding, {
       updateLabel(data.label, label);
     }
 
-    var event = new Event("change");
-
-    //$(el.id).trigger( 'change' );
     $(el).multi();
-    $el.get(0).dispatchEvent(event);
-    $el.trigger("change");
+    // un seul événement natif : il est aussi reçu par les handlers jQuery
+    $el.get(0).dispatchEvent(new Event("change"));
 
     // $(el).siblings(".multi-wrapper").find(".search-input").get(0).dispatchEvent(event); //
   },
   subscribe: function(el, callback) {
-    $(el).on("change", function(event) {
+    $(el).on("change.multiInputBinding", function(event) {
       callback();
     });
   },

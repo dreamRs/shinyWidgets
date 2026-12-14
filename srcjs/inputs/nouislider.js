@@ -15,7 +15,7 @@ $.extend(noUiSliderBinding, {
     return el.id;
   },
   getType: function getType(el) {
-    var dataType = $(el).data("data-type");
+    var dataType = $(el).attr("data-type");
     if (dataType === "date") return "shiny.date";
     else if (dataType === "datetime") return "shiny.datetime";
     else return false;
@@ -54,23 +54,25 @@ $.extend(noUiSliderBinding, {
   subscribe: function subscribe(el, callback) {
     var slider = document.getElementById(el.id);
     var update_on = $("#" + el.id).data("update");
+    // événements namespacés pour pouvoir les retirer dans unsubscribe()
     if (update_on == "end") {
-      slider.noUiSlider.on("change", function(event) {
-        callback();
-      });
-      slider.noUiSlider.on("set", function(event) {
+      slider.noUiSlider.on("change.noUiSliderBinding", function(event) {
         callback();
       });
     } else {
-      slider.noUiSlider.on("slide", function(event) {
-        callback();
-      });
-      slider.noUiSlider.on("set", function(event) {
+      slider.noUiSlider.on("slide.noUiSliderBinding", function(event) {
         callback();
       });
     }
+    slider.noUiSlider.on("set.noUiSliderBinding", function(event) {
+      callback();
+    });
   },
   unsubscribe: function unsubscribe(el) {
+    var slider = document.getElementById(el.id);
+    if (slider && slider.noUiSlider) {
+      slider.noUiSlider.off(".noUiSliderBinding");
+    }
     $(el).off(".noUiSliderBinding");
   },
   receiveMessage: function receiveMessage(el, data) {
@@ -89,7 +91,9 @@ $.extend(noUiSliderBinding, {
         }
       });
     }
-    slider.noUiSlider.set(data.value);
+    if (data.hasOwnProperty("value")) {
+      slider.noUiSlider.set(data.value);
+    }
     if (data.hasOwnProperty("disable")) {
       if (data.disable) {
         slider.noUiSlider.disable();

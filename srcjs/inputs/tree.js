@@ -110,7 +110,8 @@ $.extend(treeWidgetBinding, {
     var data = el.querySelector('script[data-for="' + el.id + '"]');
     var config = JSON.parse(data.text);
     //console.log(config);
-    var depth = typeof config.closeDepth !== null ? config.closeDepth - 1 : 0;
+    var hasDepth = config.closeDepth !== undefined && config.closeDepth !== null;
+    var depth = hasDepth ? config.closeDepth - 1 : -1;
     config.closeDepth = 1;
     config.onChange = function() {
       $(el).trigger("change");

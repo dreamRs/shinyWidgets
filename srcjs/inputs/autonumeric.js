@@ -3,12 +3,14 @@ import "shiny";
 import { updateLabel } from "../modules/utils";
 import AutoNumeric from "autonumeric";
 
-Shiny.InputBinding.prototype.store = [];
-Shiny.InputBinding.prototype.updateStore = function(el, instance) {
-  this.store[el.id] = instance;
-};
 var autonumericInputBinding = new Shiny.InputBinding();
 $.extend(autonumericInputBinding, {
+  // store propre à ce binding (ne pas modifier Shiny.InputBinding.prototype,
+  // partagé par tous les bindings de l'application)
+  store: {},
+  updateStore: function(el, instance) {
+    this.store[el.id] = instance;
+  },
 
   find: function(scope) {
     return $(scope).find(".autonumeric-input");
@@ -27,7 +29,7 @@ $.extend(autonumericInputBinding, {
       autonum = new AutoNumeric(el, config.options);
       emptyInputBehavior = config.options.emptyInputBehavior;
     }
-    if ($(el).val() === "" & emptyInputBehavior === "null") {
+    if ($(el).val() === "" && emptyInputBehavior === "null") {
       autonum.set(null);
     }
     this.updateStore(el, autonum);
