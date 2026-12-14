@@ -179,7 +179,7 @@ selectizeGroupServer <- function(input, output, session, data, vars, inline = TR
           session = session,
           inputId = ws2underscore(x),
           choices = vals,
-          selected = isolate(input[[x]]),
+          selected = isolate(input[[ws2underscore(x)]]),
           server = TRUE
         )
       }
@@ -202,9 +202,19 @@ selectizeGroupServer <- function(input, output, session, data, vars, inline = TR
   })
 
 
+  selected_values <- function(vars) {
+    setNames(lapply(vars, function(x) input[[ws2underscore(x)]]), vars)
+  }
+
+  # observers are recreated when `vars` changes: destroy the previous ones
+  # to avoid accumulating duplicates
+  vars_observers <- list()
   observe({
     vars <- rv$vars
-    lapply(
+    isolate({
+      lapply(vars_observers, function(o) o$destroy())
+    })
+    vars_observers <<- lapply(
       X = vars,
       FUN = function(x) {
 
@@ -214,14 +224,8 @@ selectizeGroupServer <- function(input, output, session, data, vars, inline = TR
 
           data <- rv$data
 
-          indicator <- lapply(
-            X = vars,
-            FUN = function(x) {
-              data[[x]] %inT% input[[ws2underscore(x)]]
-            }
-          )
-          indicator <- Reduce(f = `&`, x = indicator)
-          data <- data[indicator, ]
+          indicator <- filter_indicator(data, vars, selected_values(vars))
+          data <- data[indicator, , drop = FALSE]
 
           if (all(indicator)) {
             toggleDisplayServer(session = session, id = ns("reset_all"), display = "none")
@@ -257,15 +261,11 @@ selectizeGroupServer <- function(input, output, session, data, vars, inline = TR
 
   return(reactive({
     data <- rv$data
+    if (is.null(data))
+      return(NULL)
     vars <- rv$vars
-    indicator <- lapply(
-      X = vars,
-      FUN = function(x) {
-        data[[x]] %inT% input[[ws2underscore(x)]]
-      }
-    )
-    indicator <- Reduce(f = `&`, x = indicator)
-    data <- data[indicator, ]
+    indicator <- filter_indicator(data, vars, selected_values(vars))
+    data <- data[indicator, , drop = FALSE]
     return(data)
   }))
 }

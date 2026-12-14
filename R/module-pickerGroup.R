@@ -247,13 +247,7 @@ pickerGroupServer <- function(input, output, session, data, vars) { # nocov star
   observe({
     inputs <- reactiveValuesToList(input)
     inputs[["reset_all"]] <- NULL
-    indicator <- lapply(
-      X = vars,
-      FUN = function(x) {
-        data[[x]] %inT% inputs[[x]]
-      }
-    )
-    data$indicator <- Reduce(f = `&`, x = indicator)
+    data$indicator <- filter_indicator(data, vars, inputs)
     if (all(data$indicator)) {
       toggleDisplayServer(session = session, id = ns("reset_all"), display = "none")
     } else {
@@ -287,14 +281,9 @@ pickerGroupServer <- function(input, output, session, data, vars) { # nocov star
 
 
   return(reactive({
-    indicator <- lapply(
-      X = vars,
-      FUN = function(x) {
-        data[[x]] %inT% input[[x]]
-      }
-    )
-    indicator <- Reduce(f = `&`, x = indicator)
-    data <- data[indicator, ]
+    values <- setNames(lapply(vars, function(x) input[[x]]), vars)
+    indicator <- filter_indicator(data, vars, values)
+    data <- data[indicator, , drop = FALSE]
     return(data)
   }))
 }

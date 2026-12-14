@@ -54,3 +54,18 @@ toggleDisplayServer <- function(session, id, display = c("none", "block", "inlin
     message = list(id = id, display = display)
   )
 }
+
+
+# Logical vector of rows of `data` matching the selected `values` (a named
+# list, one element per variable). With no variable, every row matches.
+filter_indicator <- function(data, vars, values) {
+  if (length(vars) < 1)
+    return(rep_len(TRUE, NROW(data)))
+  indicator <- lapply(
+    X = vars,
+    FUN = function(x) {
+      data[[x]] %inT% values[[x]]
+    }
+  )
+  Reduce(f = `&`, x = indicator)
+}
