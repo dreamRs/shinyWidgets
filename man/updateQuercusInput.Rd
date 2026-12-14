@@ -2,7 +2,7 @@
 % Please edit documentation in R/quercus-input.R
 \name{updateQuercusInput}
 \alias{updateQuercusInput}
-\title{Update Tree Input}
+\title{Update Quercus Input}
 \usage{
 updateQuercusInput(
   inputId,
@@ -19,7 +19,7 @@ updateQuercusInput(
 
 \item{choices}{A \code{list} of \code{list} in a tree structure, see \code{\link[=create_tree]{create_tree()}} for examples creating the right structure.}
 
-\item{selected}{Inital selected values, note that you have to use node ID.}
+\item{selected}{Initial selected values, use node ID (node label, as found with \code{nodeNameKey}, is also accepted).}
 
 \item{session}{The \code{session} object passed to function given to
 \code{shinyServer}. Default is \code{getDefaultReactiveDomain()}.}
@@ -28,7 +28,7 @@ updateQuercusInput(
 No value.
 }
 \description{
-Update \code{\link[=treeInput]{treeInput()}} from server.
+Update \code{\link[=quercusInput]{quercusInput()}} from server.
 }
 \examples{
 

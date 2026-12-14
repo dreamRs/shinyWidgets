@@ -4,21 +4,33 @@ import { updateLabel } from "../modules/utils";
 import Treeview from "quercus.js";
 import "quercus.js/src/treeview.css";
 
-function findTextInTree(data, targetText) {
-    for (const node of data) {
-        // Vérifie si le "text" du nœud courant correspond au texte cible
-        if (node.text === targetText) {
-            return node; // Retourne le nœud si le text correspond
-        }
-        // Si le nœud a des enfants, recherche récursive
-        if (node.children) {
-            const result = findTextInTree(node.children, targetText);
-            if (result) {
-                return result; // Si trouvé dans les enfants, retourne le résultat
-            }
-        }
+// Recherche récursive du premier nœud vérifiant `predicate`
+function findInTree(data, predicate) {
+  for (const node of data || []) {
+    if (predicate(node)) {
+      return node;
     }
-    return null; // Retourne null si aucun match trouvé
+    if (node.children) {
+      const result = findInTree(node.children, predicate);
+      if (result) {
+        return result;
+      }
+    }
+  }
+  return null;
+}
+
+// `selected` contient des ID de nœuds (cf. documentation R) ; pour rester
+// compatible avec l'ancien comportement, on accepte aussi le libellé du nœud.
+function findNode(data, value, nameKey) {
+  var target = String(value);
+  var byId = findInTree(data, node => node.id !== undefined && String(node.id) === target);
+  if (byId) return byId;
+  return findInTree(data, node => node[nameKey] !== undefined && String(node[nameKey]) === target);
+}
+
+function getNameKey(el) {
+  return $(el).attr("data-name-key") || "text";
 }
 
 
@@ -43,8 +55,10 @@ $.extend(quercusWidgetBinding, {
     var checked = tree.getSelectedNodes();
     if (checked.length < 1)
       return null;
-    if ($(el).attr("data-return") != "all") {
-      var key = $(el).attr("data-return");
+    var returnValue = $(el).attr("data-return");
+    if (returnValue != "all") {
+      // "text" = libellé du nœud, lu avec la clé nodeNameKey
+      var key = returnValue == "text" ? getNameKey(el) : returnValue;
       checked = checked.map((a) => {
         return a[key];
       });
@@ -59,13 +73,13 @@ $.extend(quercusWidgetBinding, {
       tree.selectNodeById(value.id, false);
     });
     // select the one provided
-    for(let i in values) {
-      var result = findTextInTree(tree.options.data, values[i]);
-      console.log(result);
+    var nameKey = getNameKey(el);
+    [].concat(values || []).forEach(value => {
+      var result = findNode(tree.options.data, value, nameKey);
       if (result) {
         tree.selectNodeById(result.id, true);
       }
-    }
+    });
   },
   subscribe: (el, callback) => {
     $(el).on("change.quercusWidgetBinding", function(e) {

@@ -3,7 +3,7 @@
 html_dependency_quercus <- function() {
   htmlDependency(
     name = "quercus.js",
-    version = "0.4.1",
+    version = "0.4.4",
     src = c(file = system.file("packer", package = "shinyWidgets")),
     script = "quercus.js"
   )
@@ -18,7 +18,7 @@ html_dependency_quercus <- function() {
 #' @param inputId The `input` slot that will be used to access the value.
 #' @param label Display label for the control, or `NULL` for no label.
 #' @param choices A `list` of `list` in a tree structure, see [create_tree()] for examples creating the right structure.
-#' @param selected Inital selected values, note that you have to use node ID.
+#' @param selected Initial selected values, use node ID (node label, as found with `nodeNameKey`, is also accepted).
 #' @param ... Arguments passed to Quercus.js's Treeview JavaScript method,
 #'  see [online documentation](https://github.com/stefaneichert/quercus.js?tab=readme-ov-file#treeview-options) for available methods or examples.
 #' @param nodeNameKey The key to retrieve label to use in `choices`. If [create_tree()] is used in `choices`, `nodeNameKey` must be set to `"text"`.
@@ -63,6 +63,7 @@ quercusInput <- function(inputId,
       id = inputId,
       class = "quercus-widget",
       `data-return` = returnValue,
+      `data-name-key` = nodeNameKey,
       tags$script(
         type = "application/json",
         `data-for` = inputId,
@@ -77,9 +78,9 @@ quercusInput <- function(inputId,
 
 
 
-#' @title Update Tree Input
+#' @title Update Quercus Input
 #'
-#' @description Update [treeInput()] from server.
+#' @description Update [quercusInput()] from server.
 #'
 #' @inheritParams quercusInput
 #' @inheritParams shiny::updateCheckboxGroupInput

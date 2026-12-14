@@ -92,7 +92,7 @@ ui <- fluidPage(
 
       quercusInput(
         inputId = "ID6a",
-        label = "Select cities: (selected value)",
+        label = "Select cities: (default selected value)",
         choices = create_tree(cities),
         selected = "Monastir",
         returnValue = "text",
@@ -102,7 +102,7 @@ ui <- fluidPage(
 
       quercusInput(
         inputId = "ID6b",
-        label = "Select cities: (selected valueS)",
+        label = "Select cities: (default selected valueS)",
         choices = create_tree(cities),
         multiSelectEnabled = TRUE,
         selected = c("Monastir", "Madrid"),

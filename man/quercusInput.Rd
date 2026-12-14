@@ -23,7 +23,7 @@ quercusInput(
 
 \item{choices}{A \code{list} of \code{list} in a tree structure, see \code{\link[=create_tree]{create_tree()}} for examples creating the right structure.}
 
-\item{selected}{Inital selected values, note that you have to use node ID.}
+\item{selected}{Initial selected values, use node ID (node label, as found with \code{nodeNameKey}, is also accepted).}
 
 \item{...}{Arguments passed to Quercus.js's Treeview JavaScript method,
 see \href{https://github.com/stefaneichert/quercus.js?tab=readme-ov-file#treeview-options}{online documentation} for available methods or examples.}
@@ -140,7 +140,7 @@ ui <- fluidPage(
 
       quercusInput(
         inputId = "ID6a",
-        label = "Select cities: (selected value)",
+        label = "Select cities: (default selected value)",
         choices = create_tree(cities),
         selected = "Monastir",
         returnValue = "text",
@@ -150,7 +150,7 @@ ui <- fluidPage(
 
       quercusInput(
         inputId = "ID6b",
-        label = "Select cities: (selected valueS)",
+        label = "Select cities: (default selected valueS)",
         choices = create_tree(cities),
         multiSelectEnabled = TRUE,
         selected = c("Monastir", "Madrid"),
