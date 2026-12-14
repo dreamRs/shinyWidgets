@@ -57,7 +57,8 @@ $.extend(virtualSelectBinding, {
         callback();
       });
     } else {
-      $(el).on("afterClose.virtualSelectBinding reset.virtualSelectBinding", function(e) {
+      // swupdate : mise à jour depuis le serveur (cf. receiveMessage)
+      $(el).on("afterClose.virtualSelectBinding reset.virtualSelectBinding swupdate.virtualSelectBinding", function(e) {
         callback();
       });
     }
@@ -98,6 +99,15 @@ $.extend(virtualSelectBinding, {
       } else {
         el.close();
       }
+    }
+
+    // avec updateOn = "close", une valeur modifiée par le serveur
+    // doit être renvoyée sans attendre la fermeture du menu
+    if (
+      $(el).attr("data-update") != "change" &&
+      (data.hasOwnProperty("value") || data.hasOwnProperty("options"))
+    ) {
+      $(el).trigger("swupdate");
     }
   },
   initialize: el => {
