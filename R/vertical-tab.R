@@ -68,8 +68,8 @@ verticalTabsetPanel <- function(..., selected = NULL, id = NULL, color = "#11244
     )
   } else {
     vtabTag <- tags$div(
-      class = "col-sm-12 vrtc-tab-panel-container tabbable",
-      id = paste0(id, "-tabbable"),
+      class = "row g-0 row-no-gutters vrtc-tab-panel-container tabbable",
+      id = if (is.null(id)) id else paste0(id, "-tabbable"),
       tags$div(
         class = sprintf("col-sm-%s vrtc-tab-panel  tab-content", contentWidth),
         lapply(X = tabs, FUN = `[[`, "tabcontent")
