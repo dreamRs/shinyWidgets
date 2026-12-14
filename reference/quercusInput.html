@@ -72,7 +72,7 @@ See original widget <a href="https://github.com/stefaneichert/quercus.js" class=
 
 
 <dt id="arg-selected">selected<a class="anchor" aria-label="anchor" href="#arg-selected"></a></dt>
-<dd><p>Inital selected values, note that you have to use node ID.</p></dd>
+<dd><p>Initial selected values, use node ID (node label, as found with <code>nodeNameKey</code>, is also accepted).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -203,7 +203,7 @@ other possibilities are <code>"id"</code> (if no ID provided in <code>choices = 
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>      <span class="fu">quercusInput</span><span class="op">(</span></span></span>
 <span class="r-in"><span>        inputId <span class="op">=</span> <span class="st">"ID6a"</span>,</span></span>
-<span class="r-in"><span>        label <span class="op">=</span> <span class="st">"Select cities: (selected value)"</span>,</span></span>
+<span class="r-in"><span>        label <span class="op">=</span> <span class="st">"Select cities: (default selected value)"</span>,</span></span>
 <span class="r-in"><span>        choices <span class="op">=</span> <span class="fu"><a href="create_tree.html">create_tree</a></span><span class="op">(</span><span class="va">cities</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>        selected <span class="op">=</span> <span class="st">"Monastir"</span>,</span></span>
 <span class="r-in"><span>        returnValue <span class="op">=</span> <span class="st">"text"</span>,</span></span>
@@ -213,7 +213,7 @@ other possibilities are <code>"id"</code> (if no ID provided in <code>choices = 
 <span class="r-in"><span></span></span>
 <span class="r-in"><span>      <span class="fu">quercusInput</span><span class="op">(</span></span></span>
 <span class="r-in"><span>        inputId <span class="op">=</span> <span class="st">"ID6b"</span>,</span></span>
-<span class="r-in"><span>        label <span class="op">=</span> <span class="st">"Select cities: (selected valueS)"</span>,</span></span>
+<span class="r-in"><span>        label <span class="op">=</span> <span class="st">"Select cities: (default selected valueS)"</span>,</span></span>
 <span class="r-in"><span>        choices <span class="op">=</span> <span class="fu"><a href="create_tree.html">create_tree</a></span><span class="op">(</span><span class="va">cities</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>        multiSelectEnabled <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>        selected <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Monastir"</span>, <span class="st">"Madrid"</span><span class="op">)</span>,</span></span>

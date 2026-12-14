@@ -1,7 +1,7 @@
-# Update Tree Input
+# Update Quercus Input
 
 Update
-[`treeInput()`](https://dreamrs.github.io/shinyWidgets/reference/treeInput.md)
+[`quercusInput()`](https://dreamrs.github.io/shinyWidgets/reference/quercusInput.md)
 from server.
 
 ## Usage
@@ -34,7 +34,8 @@ updateQuercusInput(
 
 - selected:
 
-  Inital selected values, note that you have to use node ID.
+  Initial selected values, use node ID (node label, as found with
+  `nodeNameKey`, is also accepted).
 
 - session:
 

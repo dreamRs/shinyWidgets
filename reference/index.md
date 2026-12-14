@@ -355,7 +355,7 @@
   : Change the value of a pretty toggle on the client
 
 - [`updateQuercusInput()`](https://dreamrs.github.io/shinyWidgets/reference/updateQuercusInput.md)
-  : Update Tree Input
+  : Update Quercus Input
 
 - [`updateRadioGroupButtons()`](https://dreamrs.github.io/shinyWidgets/reference/updateRadioGroupButtons.md)
   : Change the value of a radio group buttons input on the client
