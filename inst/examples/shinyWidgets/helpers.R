@@ -223,7 +223,11 @@ example_ui <- function(example) {
           title = "Copy code",
           icon("copy")
         ),
-        tags$pre(tags$code(class = "language-r", code))
+        # no whitespace inside <pre>: it would be displayed before the code
+        tags$pre(
+          .noWS = "inside",
+          tags$code(class = "language-r", .noWS = "inside", code)
+        )
       )
     )
   )
