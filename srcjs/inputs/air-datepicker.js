@@ -71,11 +71,35 @@ function format_date(date) {
   return dayjs(date).format('YYYY-MM-DD');
 }
 
+// Convertit une valeur venant de R en Date JS.
+// Avec un fuseau `tz`, on renvoie une Date locale dont l'heure "murale"
+// est celle de `tz` : c'est ce qu'affiche le calendrier, et getValue()
+// renvoie cette heure murale que le handler R `air.datetime` relit avec `tz`.
 function as_date(options) {
-  if (options.hasOwnProperty("tz") && options.tz !== undefined) {
-    return dayjs(value).tz(options.tz).toDate();
+  var tz = options.tz;
+  if (tz !== undefined && tz !== null && tz !== "") {
+    // nombre = POSIXct en epoch (ms) ; chaîne = date/heure exprimée dans tz
+    var d = typeof options.date === "number" ?
+      dayjs(options.date).tz(tz) :
+      dayjs.tz(options.date, tz);
+    return new Date(d.year(), d.month(), d.date(), d.hour(), d.minute(), d.second());
   }
   return dayjs(options.date).toDate();
+}
+
+function format_value(date, timepicker) {
+  var d = dayjs(date);
+  return timepicker ? d.format("YYYY-MM-DD HH:mm:ss") : d.format("YYYY-MM-DD");
+}
+
+function today_button(date) {
+  return {
+    content: dp => dp.locale.today,
+    onClick: dp => {
+      dp.selectDate(date);
+      dp.setViewDate(date);
+    }
+  };
 }
 
 function get_config(el) {
@@ -130,6 +154,7 @@ $.extend(AirDatepickerBindings, {
   initialize: el => {
     var config = get_config(el);
     var options = config.options;
+    var tz = config.tz;
 
     options.locale = locales[config.language];
 
@@ -137,23 +162,27 @@ $.extend(AirDatepickerBindings, {
       var dateraw = config.value;
       var datedefault = [];
       for (var i = 0; i < dateraw.length; i++) {
-        datedefault[i] = as_date({date: dateraw[i], tz: options.tz});
+        datedefault[i] = as_date({date: dateraw[i], tz: tz});
       }
       options.selectedDates = datedefault;
     }
 
     if (options.hasOwnProperty("minDate")) {
-      options.minDate = as_date({date: options.minDate, tz: options.tz});
+      options.minDate = as_date({date: options.minDate, tz: tz});
     }
     if (options.hasOwnProperty("maxDate")) {
-      options.maxDate = as_date({date: options.maxDate, tz: options.tz});
+      options.maxDate = as_date({date: options.maxDate, tz: tz});
     }
     if (options.hasOwnProperty("startDate")) {
-      options.startDate = as_date({date: options.startDate, tz: options.tz});
+      options.startDate = as_date({date: options.startDate, tz: tz});
     }
-    if (config.todayButtonAsDate) {
-      options.todayButton = as_date({date: options.todayButton, tz: options.tz});
+    if (config.todayButtonAsDate && config.hasOwnProperty("todayButtonDate")) {
+      // air-datepicker v3 n'a plus d'option todayButton : on remplace le bouton "today"
+      var todayDate = as_date({date: config.todayButtonDate, tz: tz});
+      var buttons = [].concat(options.buttons || []);
+      options.buttons = buttons.map(b => b === "today" ? today_button(todayDate) : b);
     }
+    delete options.todayButton;
 
     // disable dates
     var disabledDates = [];
@@ -182,13 +211,19 @@ $.extend(AirDatepickerBindings, {
 
     var dp = new AirDatepicker(el, options);
     if (config.hasOwnProperty("startView")) {
-      dp.date = as_date({date: config.startView, tz: options.tz});
+      dp.date = as_date({date: config.startView, tz: tz});
     }
     if (config.hasOwnProperty("disabledDates")) {
       dp.disableDate(config.disabledDates);
     }
     AirDatepickerBindings.updateStore(el, dp);
+    // mémorise les règles de rendu pour les mises à jour partielles
+    AirDatepickerBindings.renderRules[el.id] = {
+      disabledDaysOfWeek: disabledDaysOfWeek,
+      highlightedDates: highlightedDates
+    };
   },
+  renderRules: {},
   find: scope => {
     return $(scope).find(".sw-air-picker");
   },
@@ -211,7 +246,7 @@ $.extend(AirDatepickerBindings, {
     var res;
     if (typeof sd != "undefined" && sd.length > 0) {
       res = sd.map(function(e) {
-        return timepicker ? dayjs(e).format("YYYY-MM-DD HH:mm:ss") : dayjs(e).format("YYYY-MM-DD");
+        return format_value(e, timepicker);
       });
       return {date: res, tz: config.tz};
     } else {
@@ -219,10 +254,11 @@ $.extend(AirDatepickerBindings, {
     }
   },
   setValue: (el, options) => {
-    var value = options.value;
+    var value = [].concat(options.value);
+    var tz = options.hasOwnProperty("tz") ? options.tz : get_config(el).tz;
     var newdate = [];
     for (var i = 0; i < value.length; i++) {
-      newdate[i] = as_date({date: value[i], tz: options.tz});
+      newdate[i] = as_date({date: value[i], tz: tz});
     }
     var dp = AirDatepickerBindings.store[el.id];
     dp.clear();
@@ -254,35 +290,36 @@ $.extend(AirDatepickerBindings, {
       updateLabel(data.label, label);
     }
 
+    var tz = get_config(el).tz;
     if (data.config.hasOwnProperty("options")) {
       var options = data.config.options;
 
       if (options.hasOwnProperty("minDate")) {
-        options.minDate = as_date({date: options.minDate, tz: options.tz});
+        options.minDate = as_date({date: options.minDate, tz: tz});
       }
       if (options.hasOwnProperty("maxDate")) {
-        options.maxDate = as_date({date: options.maxDate, tz: options.tz});
+        options.maxDate = as_date({date: options.maxDate, tz: tz});
       }
 
       if (
-        options.hasOwnProperty("disabledDaysOfWeek") |
+        options.hasOwnProperty("disabledDaysOfWeek") ||
         options.hasOwnProperty("highlightedDates")
       ) {
-        //dp.enableDate(dp.disabledDates);
-        var disabledDates = [];
-        //if (options.hasOwnProperty("disabledDates")) {
-        //  disabledDates = options.disabledDates;
-        //}
-        var disabledDaysOfWeek = [];
+        // on part des règles courantes pour ne pas perdre celle qui n'est pas mise à jour
+        var rules = AirDatepickerBindings.renderRules[el.id] || {
+          disabledDaysOfWeek: [],
+          highlightedDates: []
+        };
         if (options.hasOwnProperty("disabledDaysOfWeek")) {
-          disabledDaysOfWeek = options.disabledDaysOfWeek;
+          rules.disabledDaysOfWeek = [].concat(options.disabledDaysOfWeek || []);
+          delete options.disabledDaysOfWeek;
         }
-        var highlightedDates = [];
         if (options.hasOwnProperty("highlightedDates")) {
-          highlightedDates = options.highlightedDates;
+          rules.highlightedDates = [].concat(options.highlightedDates || []);
+          delete options.highlightedDates;
         }
-
-        options.onRenderCell = onRenderCell(disabledDates, disabledDaysOfWeek, highlightedDates);
+        AirDatepickerBindings.renderRules[el.id] = rules;
+        options.onRenderCell = onRenderCell([], rules.disabledDaysOfWeek, rules.highlightedDates);
       }
 
       dp.update(options);
@@ -297,7 +334,7 @@ $.extend(AirDatepickerBindings, {
       }
 
       if (options.hasOwnProperty("startView")) {
-        dp.date = as_date({date: options.startView, tz: options.tz});
+        dp.date = as_date({date: options.startView, tz: tz});
       }
     }
 

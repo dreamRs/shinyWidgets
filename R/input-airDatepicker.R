@@ -159,10 +159,11 @@ airDatepickerInput <- function(inputId,
 
   version <- getOption("air-datepicker", default = 3)
 
+  todayButtonAsDate <- inherits(todayButton, c("Date", "POSIXt"))
   buttons <- character(0)
-  if (clearButton)
+  if (isTRUE(clearButton))
     buttons <- c(buttons, "clear")
-  if (todayButton)
+  if (isTRUE(todayButton) || todayButtonAsDate)
     buttons <- c(buttons, "today")
   if (length(buttons) < 1)
     buttons <- FALSE
@@ -175,7 +176,8 @@ airDatepickerInput <- function(inputId,
     startView = startView,
     value = list1(value),
     tz = tz,
-    todayButtonAsDate = inherits(todayButton, c("Date", "POSIXt")),
+    todayButtonAsDate = todayButtonAsDate,
+    todayButtonDate = if (todayButtonAsDate) todayButton[1],
     language = toupper(language),
     options = c(dropNulls(list(
       autoClose = isTRUE(autoClose),
