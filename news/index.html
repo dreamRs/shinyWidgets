@@ -34,9 +34,61 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.2" id="shinywidgets-092">shinyWidgets 0.9.2<a class="anchor" aria-label="anchor" href="#shinywidgets-092"></a></h2>
-<ul><li><p>Fixed an issue in airDatepickerInput() where update_on = “close” did not work as expected <a href="https://github.com/dreamRs/shinyWidgets/issues/766" class="external-link">#766</a>.</p></li>
-<li><p>Added <code>handleAttributes</code> to <code><a href="../reference/noUiSliderInput.html">noUiSliderInput()</a></code> to pass HTML attributes to individual slider handles, including <code>aria-label</code> and <code>aria-labelledby</code> for accessible names (<a href="https://github.com/shelbylevel" class="external-link">@shelbylevel</a>, <a href="https://github.com/dreamRs/shinyWidgets/issues/769" class="external-link">#769</a>).</p></li>
+<div class="section level4">
+<h4 id="breaking-changes-0-9-2">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-9-2"></a></h4>
+<ul><li>
+<code><a href="../reference/updateCheckboxGroupButtons.html">updateCheckboxGroupButtons()</a></code> and <code><a href="../reference/updateRadioGroupButtons.html">updateRadioGroupButtons()</a></code>: <code>disabled</code> now defaults to <code>NULL</code>, meaning the current state of the buttons (including choices disabled with <code>disabledChoices</code>) is kept when <code>disabled</code> is not provided. Previously any update re-enabled all buttons.</li>
+<li>
+<code><a href="../reference/quercusInput.html">quercusInput()</a></code> and <code><a href="../reference/updateQuercusInput.html">updateQuercusInput()</a></code>: <code>selected</code> is now matched against node IDs first (as documented), then against node labels.</li>
+<li>
+<code><a href="../reference/airDatepicker.html">airDatepickerInput()</a></code>: removed undocumented option <code>options("air-datepicker" = 2)</code> to use version 2 of the JavaScript library, whose files were no longer included in the package.</li>
+<li>Minimal R version is now 3.5.0.</li>
 </ul></div>
+<div class="section level4">
+<h4 id="new-features-0-9-2">New features<a class="anchor" aria-label="anchor" href="#new-features-0-9-2"></a></h4>
+<ul><li>Added <code>handleAttributes</code> to <code><a href="../reference/noUiSliderInput.html">noUiSliderInput()</a></code> to pass HTML attributes to individual slider handles, including <code>aria-label</code> and <code>aria-labelledby</code> for accessible names (<a href="https://github.com/shelbylevel" class="external-link">@shelbylevel</a>, <a href="https://github.com/dreamRs/shinyWidgets/issues/769" class="external-link">#769</a>).</li>
+<li>Inputs now have a specific CSS class on their container (e.g. <code>sw-air-datepicker-input</code>, <code>sw-virtual-select-input</code>, …) to make them easier to target.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-0-9-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-9-2"></a></h4>
+<ul><li>
+<code><a href="../reference/airDatepicker.html">airDatepickerInput()</a></code>:
+<ul><li>Fixed an issue where <code>update_on = "close"</code> did not work as expected <a href="https://github.com/dreamRs/shinyWidgets/issues/766" class="external-link">#766</a>.</li>
+<li>Argument <code>tz</code> is now applied when the input is initialized, and values are displayed in that timezone whatever the browser’s one.</li>
+<li>
+<code><a href="../reference/updateAirDateInput.html">updateAirDateInput()</a></code> no longer throws a JavaScript error when <code>tz</code> is used.</li>
+<li>
+<code>todayButton</code> can be a <code>Date</code> again: the button selects this date.</li>
+<li>Updating <code>highlightedDates</code> with <code><a href="../reference/updateAirDateInput.html">updateAirDateInput()</a></code> no longer resets <code>disabledDaysOfWeek</code>, and vice versa.</li>
+</ul></li>
+<li>
+<code><a href="../reference/calendarProInput.html">calendarProInput()</a></code>:
+<ul><li>Fixed the value displayed in the input with <code>type = "month"</code> (month was shifted and January cleared the input) and <code>type = "year"</code> (invalid date).</li>
+<li>Initial value is correctly displayed for <code>mode = "multiple"</code> and <code>mode = "multiple-ranged"</code>.</li>
+<li>No error when <code>selectionTimeMode</code> and <code>selectedTime</code> are used without <code>value</code>.</li>
+<li>
+<code>displayMonthsCount</code> is now really checked when <code>type = "multiple"</code>.</li>
+<li>
+<code>%R</code> in <code>format</code> is now converted to hours and minutes.</li>
+</ul></li>
+<li>
+<code><a href="../reference/formatNumericInput.html">currencyInput()</a></code> and <code><a href="../reference/formatNumericInput.html">formatNumericInput()</a></code>: updating the label from the server no longer throws a JavaScript error.</li>
+<li>
+<code><a href="../reference/quercusInput.html">quercusInput()</a></code>: <code>nodeNameKey</code> is now used to retrieve the selected node label server-side.</li>
+<li>
+<code><a href="../reference/selectizeGroup-module.html">selectizeGroupServer()</a></code> and <code><a href="../reference/pickerGroup-module.html">pickerGroupServer()</a></code>: selected values are kept for variables containing spaces, observers are no longer duplicated when <code>vars</code> changes, and a <code>data.frame</code> is always returned (even with one column).</li>
+<li>
+<code><a href="../reference/virtualSelectInput.html">virtualSelectInput()</a></code>: with <code>updateOn = "close"</code>, values updated from the server are sent immediately.</li>
+<li>
+<code><a href="../reference/noUiSliderInput.html">noUiSliderInput()</a></code>: events are correctly removed when the input is unbound, and <code><a href="../reference/updateNoUiSliderInput.html">updateNoUiSliderInput()</a></code> accepts HTML tags as label.</li>
+<li>
+<code><a href="../reference/multiInput.html">multiInput()</a></code>: an update from the server triggers only one value change.</li>
+<li>
+<code><a href="../reference/autonumericInput.html">autonumericInput()</a></code> no longer modifies the prototype of all Shiny input bindings.</li>
+<li>
+<code><a href="../reference/airDatepicker.html">airMonthpickerInput()</a></code> and <code><a href="../reference/airDatepicker.html">airYearpickerInput()</a></code> keep all the classes of the input container.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.1" id="shinywidgets-091">shinyWidgets 0.9.1<a class="anchor" aria-label="anchor" href="#shinywidgets-091"></a></h2><p class="text-muted">CRAN release: 2026-03-09</p>
 <ul><li>New widget <code><a href="../reference/quercusInput.html">quercusInput()</a></code>, hierarchical treeview component based on JavaScript library <a href="https://github.com/stefaneichert/quercus.js" class="external-link">quercus.js</a>.</li>

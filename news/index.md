@@ -2,9 +2,27 @@
 
 ## shinyWidgets 0.9.2
 
-- Fixed an issue in airDatepickerInput() where update_on = “close” did
-  not work as expected
-  [\#766](https://github.com/dreamRs/shinyWidgets/issues/766).
+#### Breaking changes
+
+- [`updateCheckboxGroupButtons()`](https://dreamrs.github.io/shinyWidgets/reference/updateCheckboxGroupButtons.md)
+  and
+  [`updateRadioGroupButtons()`](https://dreamrs.github.io/shinyWidgets/reference/updateRadioGroupButtons.md):
+  `disabled` now defaults to `NULL`, meaning the current state of the
+  buttons (including choices disabled with `disabledChoices`) is kept
+  when `disabled` is not provided. Previously any update re-enabled all
+  buttons.
+- [`quercusInput()`](https://dreamrs.github.io/shinyWidgets/reference/quercusInput.md)
+  and
+  [`updateQuercusInput()`](https://dreamrs.github.io/shinyWidgets/reference/updateQuercusInput.md):
+  `selected` is now matched against node IDs first (as documented), then
+  against node labels.
+- [`airDatepickerInput()`](https://dreamrs.github.io/shinyWidgets/reference/airDatepicker.md):
+  removed undocumented option `options("air-datepicker" = 2)` to use
+  version 2 of the JavaScript library, whose files were no longer
+  included in the package.
+- Minimal R version is now 3.5.0.
+
+#### New features
 
 - Added `handleAttributes` to
   [`noUiSliderInput()`](https://dreamrs.github.io/shinyWidgets/reference/noUiSliderInput.md)
@@ -12,6 +30,62 @@
   `aria-label` and `aria-labelledby` for accessible names
   ([@shelbylevel](https://github.com/shelbylevel),
   [\#769](https://github.com/dreamRs/shinyWidgets/issues/769)).
+- Inputs now have a specific CSS class on their container
+  (e.g. `sw-air-datepicker-input`, `sw-virtual-select-input`, …) to make
+  them easier to target.
+
+#### Bug fixes
+
+- [`airDatepickerInput()`](https://dreamrs.github.io/shinyWidgets/reference/airDatepicker.md):
+  - Fixed an issue where `update_on = "close"` did not work as expected
+    [\#766](https://github.com/dreamRs/shinyWidgets/issues/766).
+  - Argument `tz` is now applied when the input is initialized, and
+    values are displayed in that timezone whatever the browser’s one.
+  - [`updateAirDateInput()`](https://dreamrs.github.io/shinyWidgets/reference/updateAirDateInput.md)
+    no longer throws a JavaScript error when `tz` is used.
+  - `todayButton` can be a `Date` again: the button selects this date.
+  - Updating `highlightedDates` with
+    [`updateAirDateInput()`](https://dreamrs.github.io/shinyWidgets/reference/updateAirDateInput.md)
+    no longer resets `disabledDaysOfWeek`, and vice versa.
+- [`calendarProInput()`](https://dreamrs.github.io/shinyWidgets/reference/calendarProInput.md):
+  - Fixed the value displayed in the input with `type = "month"` (month
+    was shifted and January cleared the input) and `type = "year"`
+    (invalid date).
+  - Initial value is correctly displayed for `mode = "multiple"` and
+    `mode = "multiple-ranged"`.
+  - No error when `selectionTimeMode` and `selectedTime` are used
+    without `value`.
+  - `displayMonthsCount` is now really checked when `type = "multiple"`.
+  - `%R` in `format` is now converted to hours and minutes.
+- [`currencyInput()`](https://dreamrs.github.io/shinyWidgets/reference/formatNumericInput.md)
+  and
+  [`formatNumericInput()`](https://dreamrs.github.io/shinyWidgets/reference/formatNumericInput.md):
+  updating the label from the server no longer throws a JavaScript
+  error.
+- [`quercusInput()`](https://dreamrs.github.io/shinyWidgets/reference/quercusInput.md):
+  `nodeNameKey` is now used to retrieve the selected node label
+  server-side.
+- [`selectizeGroupServer()`](https://dreamrs.github.io/shinyWidgets/reference/selectizeGroup-module.md)
+  and
+  [`pickerGroupServer()`](https://dreamrs.github.io/shinyWidgets/reference/pickerGroup-module.md):
+  selected values are kept for variables containing spaces, observers
+  are no longer duplicated when `vars` changes, and a `data.frame` is
+  always returned (even with one column).
+- [`virtualSelectInput()`](https://dreamrs.github.io/shinyWidgets/reference/virtualSelectInput.md):
+  with `updateOn = "close"`, values updated from the server are sent
+  immediately.
+- [`noUiSliderInput()`](https://dreamrs.github.io/shinyWidgets/reference/noUiSliderInput.md):
+  events are correctly removed when the input is unbound, and
+  [`updateNoUiSliderInput()`](https://dreamrs.github.io/shinyWidgets/reference/updateNoUiSliderInput.md)
+  accepts HTML tags as label.
+- [`multiInput()`](https://dreamrs.github.io/shinyWidgets/reference/multiInput.md):
+  an update from the server triggers only one value change.
+- [`autonumericInput()`](https://dreamrs.github.io/shinyWidgets/reference/autonumericInput.md)
+  no longer modifies the prototype of all Shiny input bindings.
+- [`airMonthpickerInput()`](https://dreamrs.github.io/shinyWidgets/reference/airDatepicker.md)
+  and
+  [`airYearpickerInput()`](https://dreamrs.github.io/shinyWidgets/reference/airDatepicker.md)
+  keep all the classes of the input container.
 
 ## shinyWidgets 0.9.1
 
