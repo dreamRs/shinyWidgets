@@ -1,0 +1,215 @@
+/* shinyWidgets gallery */
+
+:root {
+  --gallery-accent: #112446;
+  --gallery-code-bg: #f6f8fa;
+}
+
+body {
+  background-color: #f4f6f9;
+}
+
+.gallery-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+.gallery-brand small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.navbar .dropdown-menu {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+/* Pages ---- */
+
+.gallery-page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.gallery-page-header {
+  margin-bottom: 1.5rem;
+}
+.gallery-page-header h1 {
+  font-weight: 700;
+  color: var(--gallery-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gallery-page-header .lead {
+  max-width: 60rem;
+}
+.gallery-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.gallery-fun {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  padding: 0.15rem 0.45rem;
+  color: var(--gallery-accent);
+}
+
+/* no fixed height: drop-down menus of select inputs must not be clipped */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+.gallery-example {
+  overflow: visible;
+  box-shadow: 0 1px 2px rgba(17, 36, 70, 0.08);
+}
+.gallery-example-wide {
+  grid-column: 1 / -1;
+}
+.gallery-example-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  background-color: #fff;
+}
+.gallery-demo .shiny-input-container:not(.shiny-input-container-inline) {
+  width: 100%;
+}
+.gallery-demo .btn + .btn {
+  margin-left: 0.25rem;
+}
+
+.gallery-value {
+  margin-top: 1rem;
+}
+.gallery-value-label {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.15rem;
+}
+.gallery-value pre {
+  margin-bottom: 0.5rem;
+  max-height: 10rem;
+  overflow: auto;
+}
+
+/* Code ---- */
+
+.gallery-code {
+  border-top: 1px solid var(--bs-border-color);
+}
+.gallery-code summary {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  user-select: none;
+}
+.gallery-code summary .fa,
+.gallery-code summary svg {
+  margin-right: 0.35rem;
+}
+.gallery-code[open] summary {
+  color: var(--gallery-accent);
+}
+.gallery-code-container {
+  position: relative;
+}
+.gallery-code pre {
+  margin: 0;
+  padding: 1rem;
+  background: var(--gallery-code-bg);
+  font-size: 0.8rem;
+  border-bottom-left-radius: var(--bs-card-inner-border-radius);
+  border-bottom-right-radius: var(--bs-card-inner-border-radius);
+}
+.gallery-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  opacity: 0.7;
+}
+.gallery-copy:hover {
+  opacity: 1;
+}
+
+/* minimal R syntax highlighting (see gallery.js) */
+.gallery-code .tok-comment { color: #6a737d; font-style: italic; }
+.gallery-code .tok-string { color: #0a7a3a; }
+.gallery-code .tok-number { color: #b35900; }
+.gallery-code .tok-keyword { color: #8250df; }
+.gallery-code .tok-fun { color: #0550ae; }
+.gallery-code .tok-arg { color: #953800; }
+
+/* Home ---- */
+
+.gallery-hero {
+  padding: 2.5rem 0 1.5rem 0;
+}
+.gallery-hero h1 {
+  font-weight: 800;
+  color: var(--gallery-accent);
+}
+.gallery-search {
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+.gallery-home-section {
+  margin-top: 2rem;
+}
+.gallery-home-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  margin-bottom: 1rem;
+}
+.gallery-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.gallery-home-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gallery-home-card:hover,
+.gallery-home-card:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(17, 36, 70, 0.12);
+  color: inherit;
+}
+.gallery-home-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gallery-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.gallery-home-card p {
+  font-size: 0.9rem;
+  color: var(--bs-secondary-color);
+}
+.gallery-home-funs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.gallery-home-funs code {
+  font-size: 0.75rem;
+}
+.gallery-hidden {
+  display: none !important;
+}
