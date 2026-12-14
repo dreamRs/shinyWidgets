@@ -1,9 +1,40 @@
 shinyWidgets 0.9.2
 ======================
 
-* Fixed an issue in airDatepickerInput() where update_on = "close" did not work as expected [#766](https://github.com/dreamRs/shinyWidgets/issues/766).
+### Breaking changes
+
+* `updateCheckboxGroupButtons()` and `updateRadioGroupButtons()`: `disabled` now defaults to `NULL`, meaning the current state of the buttons (including choices disabled with `disabledChoices`) is kept when `disabled` is not provided. Previously any update re-enabled all buttons.
+* `quercusInput()` and `updateQuercusInput()`: `selected` is now matched against node IDs first (as documented), then against node labels.
+* `airDatepickerInput()`: removed undocumented option `options("air-datepicker" = 2)` to use version 2 of the JavaScript library, whose files were no longer included in the package.
+* Minimal R version is now 3.5.0.
+
+### New features
 
 * Added `handleAttributes` to `noUiSliderInput()` to pass HTML attributes to individual slider handles, including `aria-label` and `aria-labelledby` for accessible names (@shelbylevel, #769).
+* Inputs now have a specific CSS class on their container (e.g. `sw-air-datepicker-input`, `sw-virtual-select-input`, ...) to make them easier to target.
+
+### Bug fixes
+
+* `airDatepickerInput()`:
+  - Fixed an issue where `update_on = "close"` did not work as expected [#766](https://github.com/dreamRs/shinyWidgets/issues/766).
+  - Argument `tz` is now applied when the input is initialized, and values are displayed in that timezone whatever the browser's one.
+  - `updateAirDateInput()` no longer throws a JavaScript error when `tz` is used.
+  - `todayButton` can be a `Date` again: the button selects this date.
+  - Updating `highlightedDates` with `updateAirDateInput()` no longer resets `disabledDaysOfWeek`, and vice versa.
+* `calendarProInput()`:
+  - Fixed the value displayed in the input with `type = "month"` (month was shifted and January cleared the input) and `type = "year"` (invalid date).
+  - Initial value is correctly displayed for `mode = "multiple"` and `mode = "multiple-ranged"`.
+  - No error when `selectionTimeMode` and `selectedTime` are used without `value`.
+  - `displayMonthsCount` is now really checked when `type = "multiple"`.
+  - `%R` in `format` is now converted to hours and minutes.
+* `currencyInput()` and `formatNumericInput()`: updating the label from the server no longer throws a JavaScript error.
+* `quercusInput()`: `nodeNameKey` is now used to retrieve the selected node label server-side.
+* `selectizeGroupServer()` and `pickerGroupServer()`: selected values are kept for variables containing spaces, observers are no longer duplicated when `vars` changes, and a `data.frame` is always returned (even with one column).
+* `virtualSelectInput()`: with `updateOn = "close"`, values updated from the server are sent immediately.
+* `noUiSliderInput()`: events are correctly removed when the input is unbound, and `updateNoUiSliderInput()` accepts HTML tags as label.
+* `multiInput()`: an update from the server triggers only one value change.
+* `autonumericInput()` no longer modifies the prototype of all Shiny input bindings.
+* `airMonthpickerInput()` and `airYearpickerInput()` keep all the classes of the input container.
 
 shinyWidgets 0.9.1
 ======================
