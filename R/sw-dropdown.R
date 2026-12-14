@@ -178,17 +178,7 @@ dropdown <- function(...,
         "false"
       else x
     })
-    tooltipJs <- tagFunction(function() {
-      theme <- shiny::getCurrentTheme()
-      if (!bslib::is_bs_theme(theme)) {
-        return(dropdown_tooltip_bs3(inputId, tooltip))
-      }
-      if (bslib::theme_version(theme) %in% c("5")) {
-        return(dropdown_tooltip_bs5(inputId, tooltip))
-      }
-      dropdown_tooltip_bs3(inputId, tooltip)
-    })
-    dropdownTag <- tagAppendChild(dropdownTag, tooltipJs)
+    dropdownTag <- tagAppendChild(dropdownTag, dropdown_tooltip(inputId, tooltip))
   }
 
   # Animate
@@ -224,20 +214,47 @@ dropdown <- function(...,
 
 
 
-dropdown_tooltip_bs3 <- function(inputId, tooltip) {
-  tags$script(
-    sprintf(
-      "$('#%s').tooltip({ placement: '%s', title: '%s', html: %s });",
-      inputId, tooltip$placement, tooltip$title, tooltip$html
-    )
+# Tooltip on a dropdown button, used by dropdown() and dropdownButton():
+# jQuery plugin with Bootstrap 3, bootstrap.Tooltip with Bootstrap 5.
+dropdown_tooltip <- function(inputId, tooltip, trigger = NULL) {
+  tagFunction(function() {
+    theme <- shiny::getCurrentTheme()
+    if (bslib::is_bs_theme(theme) && bslib::theme_version(theme) %in% c("5")) {
+      dropdown_tooltip_bs5(inputId, tooltip, trigger)
+    } else {
+      dropdown_tooltip_bs3(inputId, tooltip, trigger)
+    }
+  })
+}
+
+# Options as JSON, so that quotes in the title can't break the script
+dropdown_tooltip_options <- function(tooltip, trigger = NULL) {
+  jsonlite::toJSON(
+    x = dropNulls(list(
+      placement = tooltip$placement,
+      title = tooltip$title,
+      html = isTRUE(tooltip$html) || identical(tooltip$html, "true"),
+      trigger = trigger
+    )),
+    auto_unbox = TRUE
   )
 }
 
-dropdown_tooltip_bs5 <- function(inputId, tooltip) {
-  tags$script(
-    sprintf("const el = document.getElementById('%s');", inputId),
-    "new bootstrap.Tooltip(el);"
-  )
+dropdown_tooltip_bs3 <- function(inputId, tooltip, trigger = NULL) {
+  tags$script(HTML(sprintf(
+    "$('#%s').tooltip(%s);",
+    inputId, dropdown_tooltip_options(tooltip, trigger)
+  )))
+}
+
+# No global variable: several tooltips can be used in the same page.
+# Options are passed explicitly: dropdownButton()'s button already uses
+# data-bs-toggle="dropdown".
+dropdown_tooltip_bs5 <- function(inputId, tooltip, trigger = NULL) {
+  tags$script(HTML(sprintf(
+    "(function() { var el = document.getElementById('%s'); if (el && window.bootstrap) bootstrap.Tooltip.getOrCreateInstance(el, %s); })();",
+    inputId, dropdown_tooltip_options(tooltip, trigger)
+  )))
 }
 
 

@@ -153,12 +153,7 @@ dropdownButton <- function(...,
         "false"
       else x
     })
-    tooltipJs <- htmltools::tags$script(
-      sprintf(
-        "$('#%s').tooltip({ placement: '%s', title: '%s', html: %s, trigger: 'hover' });",
-        inputId, tooltip$placement, tooltip$title, tooltip$html
-      )
-    )
+    tooltipJs <- dropdown_tooltip(inputId, tooltip, trigger = "hover")
   } else {
     tooltipJs <- ""
   }
