@@ -94,7 +94,7 @@ currencyInput <- function(inputId, label, value, format = "euro",
   tags$div(
     class = "form-group shiny-input-container sw-currency-input",
     style = css(width = validateCssUnit(width)),
-    if (!is.null(label)) tags$label(`for` = inputId, label),
+    label_input(inputId, label),
     tags$input(
       type = "text",
       style = paste0("text-align: ", align, "; font-size: 1.5rem;"),

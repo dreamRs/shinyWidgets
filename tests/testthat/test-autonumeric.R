@@ -111,3 +111,11 @@ test_that("updateCurrencyInput", {
   expect_equal(msgki$message$value, 10)
   expect_equal(msgki$message$format, "dollar")
 })
+
+
+test_that("currencyInput() and formatNumericInput() have a label with an id (needed by update*())", {
+  tag_currency <- currencyInput("money", label = "Amount:", value = 10)
+  expect_true(grepl('id="money-label"', as.character(tag_currency), fixed = TRUE))
+  tag_format <- formatNumericInput("num", label = "Number:", value = 10)
+  expect_true(grepl('id="num-label"', as.character(tag_format), fixed = TRUE))
+})
