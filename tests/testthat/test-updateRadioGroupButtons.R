@@ -43,3 +43,23 @@ test_that("Works in modules", {
   expect_true(grepl('"modA-idrgbsw"', resultRGB$message$options))
 })
 
+
+
+test_that("'disabled' is only sent when specified", {
+  session <- as.environment(list(
+    ns = identity,
+    getCurrentTheme = function() NULL,
+    sendInputMessage = function(inputId, message) {
+      session$lastInputMessage = list(id = inputId, message = message)
+    }
+  ))
+
+  updateRadioGroupButtons(session = session, inputId = "id", selected = "A")
+  expect_null(session$lastInputMessage$message$disabled)
+
+  updateRadioGroupButtons(session = session, inputId = "id", disabled = TRUE)
+  expect_true(session$lastInputMessage$message$disabled)
+
+  updateRadioGroupButtons(session = session, inputId = "id", disabled = FALSE)
+  expect_false(session$lastInputMessage$message$disabled)
+})

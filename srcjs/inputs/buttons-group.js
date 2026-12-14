@@ -115,18 +115,22 @@ $.extend(checkboxGroupButtonsBinding, {
 
     if (data.hasOwnProperty("selected")) this.setValue(el, data.selected);
 
-    if (data.disabled) {
-      // bs3
-      $el.find("button").attr("disabled", "disabled");
-      $el.find("button").addClass("disabled");
-      // bs5
-      $el.find("label").addClass("disabled");
-    } else {
-      // bs3
-      $el.find("button").removeAttr("disabled");
-      $el.find("button").removeClass("disabled");
-      // bs5
-      $el.find("label").removeClass("disabled");
+    // `disabled` n'est envoyé que s'il a été précisé côté R :
+    // sinon on conserve l'état courant (et les disabledChoices)
+    if (data.hasOwnProperty("disabled")) {
+      if (data.disabled) {
+        // bs3
+        $el.find("button").attr("disabled", "disabled");
+        $el.find("button").addClass("disabled");
+        // bs5
+        $el.find("label").addClass("disabled");
+      } else {
+        // bs3
+        $el.find("button").removeAttr("disabled");
+        $el.find("button").removeClass("disabled");
+        // bs5
+        $el.find("label").removeClass("disabled");
+      }
     }
     if (data.hasOwnProperty("disabledChoices")) {
       for (var i = 0; i < data.disabledChoices.length; i++) {
@@ -220,7 +224,10 @@ $.extend(radioGroupButtonsBinding, {
     // Store options in an array of objects, each with with value and label
     var options = new Array($objs.length);
     for (var i = 0; i < options.length; i++) {
-      options[i] = { value: $objs[i].value, label: this._getLabel($objs[i]) };
+      options[i] = {
+        value: $objs[i].value,
+        label: $objs[i].parentElement ? $($objs[i].parentElement).text().trim() : $objs[i].value
+      };
     }
 
     return {
@@ -251,18 +258,22 @@ $.extend(radioGroupButtonsBinding, {
       this.setValue(el, data.selected);
     }
 
-    if (data.disabled) {
-      // bs3
-      $el.find("button").attr("disabled", "disabled");
-      $el.find("button").addClass("disabled");
-      // bs5
-      $el.find("label").addClass("disabled");
-    } else {
-      // bs3
-      $el.find("button").removeAttr("disabled");
-      $el.find("button").removeClass("disabled");
-      // bs5
-      $el.find("label").removeClass("disabled");
+    // `disabled` n'est envoyé que s'il a été précisé côté R :
+    // sinon on conserve l'état courant (et les disabledChoices)
+    if (data.hasOwnProperty("disabled")) {
+      if (data.disabled) {
+        // bs3
+        $el.find("button").attr("disabled", "disabled");
+        $el.find("button").addClass("disabled");
+        // bs5
+        $el.find("label").addClass("disabled");
+      } else {
+        // bs3
+        $el.find("button").removeAttr("disabled");
+        $el.find("button").removeClass("disabled");
+        // bs5
+        $el.find("label").removeClass("disabled");
+      }
     }
     if (data.hasOwnProperty("disabledChoices")) {
       for (var i = 0; i < data.disabledChoices.length; i++) {

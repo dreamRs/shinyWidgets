@@ -16,7 +16,7 @@ updateCheckboxGroupButtons(
   checkIcon = list(),
   choiceNames = NULL,
   choiceValues = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   disabledChoices = NULL
 )
 }
@@ -56,7 +56,9 @@ a named list for \code{choices} is that \code{choiceNames} allows any
 type of UI object to be passed through (tag objects, icons, HTML code,
 ...), instead of just simple text. See Examples.}
 
-\item{disabled}{Initialize buttons in a disabled state (users won't be able to select a value).}
+\item{disabled}{Logical, disable or enable buttons,
+if \code{TRUE} users won't be able to select a value.
+Default (\code{NULL}) leaves the current state unchanged.}
 
 \item{disabledChoices}{Vector of specific choices to disable.}
 }

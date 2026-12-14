@@ -16,7 +16,7 @@ updateRadioGroupButtons(
   checkIcon = list(),
   choiceNames = NULL,
   choiceValues = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   disabledChoices = NULL
 )
 }
@@ -58,7 +58,8 @@ object to be passed through (tag objects, icons, HTML code, ...), instead
 of just simple text. See Examples.}
 
 \item{disabled}{Logical, disable or enable buttons,
-if \code{TRUE} users won't be able to select a value.}
+if \code{TRUE} users won't be able to select a value.
+Default (\code{NULL}) leaves the current state unchanged.}
 
 \item{disabledChoices}{Vector of specific choices to disable.}
 }

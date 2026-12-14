@@ -222,6 +222,7 @@ markup_buttons_radio_bs5 <- function(inputId,
 #' @inheritParams radioGroupButtons
 #' @param disabled Logical, disable or enable buttons,
 #'  if `TRUE` users won't be able to select a value.
+#'  Default (`NULL`) leaves the current state unchanged.
 #' @param disabledChoices Vector of specific choices to disable.
 #'
 #' @export
@@ -243,7 +244,7 @@ updateRadioGroupButtons <- function(session = getDefaultReactiveDomain(),
                                     checkIcon = list(),
                                     choiceNames = NULL,
                                     choiceValues = NULL,
-                                    disabled = FALSE,
+                                    disabled = NULL,
                                     disabledChoices = NULL) {
   args <- normalizeChoicesArgs(choices, choiceNames, choiceValues, mustExist = FALSE)
   if (!is.null(selected))
@@ -271,7 +272,7 @@ updateRadioGroupButtons <- function(session = getDefaultReactiveDomain(),
     selected = selected,
     options = options,
     label = label,
-    disabled = isTRUE(disabled),
+    disabled = if (!is.null(disabled)) isTRUE(disabled),
     disabledChoices = list1(disabledChoices)
   ))
   session$sendInputMessage(inputId, message)

@@ -208,6 +208,9 @@ markup_buttons_checkbox_bs5 <- function(inputId,
 #' @inheritParams shiny::updateCheckboxGroupInput
 #' @inheritParams checkboxGroupButtons
 #' @inheritParams updateRadioGroupButtons
+#' @param disabled Logical, disable or enable buttons,
+#'  if `TRUE` users won't be able to select a value.
+#'  Default (`NULL`) leaves the current state unchanged.
 #'
 #' @export
 #'
@@ -228,7 +231,7 @@ updateCheckboxGroupButtons <- function(session = getDefaultReactiveDomain(),
                                        checkIcon = list(),
                                        choiceNames = NULL,
                                        choiceValues = NULL,
-                                       disabled = FALSE,
+                                       disabled = NULL,
                                        disabledChoices = NULL) {
   args <- normalizeChoicesArgs(choices, choiceNames, choiceValues, mustExist = FALSE)
   if (!is.null(selected))
@@ -253,7 +256,7 @@ updateCheckboxGroupButtons <- function(session = getDefaultReactiveDomain(),
     selected = selected,
     options = options,
     label = label,
-    disabled = isTRUE(disabled),
+    disabled = if (!is.null(disabled)) isTRUE(disabled),
     disabledChoices = list1(disabledChoices)
   ))
   session$sendInputMessage(inputId, message)
