@@ -17,7 +17,7 @@ updateCheckboxGroupButtons(
   checkIcon = list(),
   choiceNames = NULL,
   choiceValues = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   disabledChoices = NULL
 )
 ```
@@ -83,8 +83,8 @@ updateCheckboxGroupButtons(
 
 - disabled:
 
-  Initialize buttons in a disabled state (users won't be able to select
-  a value).
+  Logical, disable or enable buttons, if `TRUE` users won't be able to
+  select a value. Default (`NULL`) leaves the current state unchanged.
 
 - disabledChoices:
 

@@ -17,7 +17,7 @@ updateRadioGroupButtons(
   checkIcon = list(),
   choiceNames = NULL,
   choiceValues = NULL,
-  disabled = FALSE,
+  disabled = NULL,
   disabledChoices = NULL
 )
 ```
@@ -86,7 +86,7 @@ updateRadioGroupButtons(
 - disabled:
 
   Logical, disable or enable buttons, if `TRUE` users won't be able to
-  select a value.
+  select a value. Default (`NULL`) leaves the current state unchanged.
 
 - disabledChoices:
 

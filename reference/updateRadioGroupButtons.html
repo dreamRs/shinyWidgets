@@ -51,7 +51,7 @@
 <span>  checkIcon <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  choiceNames <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  choiceValues <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  disabled <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  disabled <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  disabledChoices <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -118,7 +118,8 @@ of just simple text. See Examples.</p></dd>
 
 <dt id="arg-disabled">disabled<a class="anchor" aria-label="anchor" href="#arg-disabled"></a></dt>
 <dd><p>Logical, disable or enable buttons,
-if <code>TRUE</code> users won't be able to select a value.</p></dd>
+if <code>TRUE</code> users won't be able to select a value.
+Default (<code>NULL</code>) leaves the current state unchanged.</p></dd>
 
 
 <dt id="arg-disabledchoices">disabledChoices<a class="anchor" aria-label="anchor" href="#arg-disabledchoices"></a></dt>
