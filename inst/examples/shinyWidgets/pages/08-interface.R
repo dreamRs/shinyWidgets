@@ -271,7 +271,7 @@ gallery_page(
           updateProgressBar(id = "sa_progress", value = i * 5)
         }
         closeSweetAlert()
-        show_toast(title = "Calculation completed!", type = "success")
+        shinyWidgets::show_toast(title = "Calculation completed!", type = "success")
       })
     }
   ),
@@ -287,10 +287,10 @@ gallery_page(
     },
     server = function(input, output, session) {
       observeEvent(input$toast_default, {
-        show_toast(title = "Notification", text = "An important message")
+        shinyWidgets::show_toast(title = "Notification", text = "An important message")
       })
       observeEvent(input$toast_warning, {
-        show_toast(
+        shinyWidgets::show_toast(
           title = "Careful",
           text = "Something needs your attention",
           type = "warning",
