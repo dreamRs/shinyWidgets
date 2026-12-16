@@ -86,6 +86,19 @@
   and
   [`airYearpickerInput()`](https://dreamrs.github.io/shinyWidgets/reference/airDatepicker.md)
   keep all the classes of the input container.
+- [`dropdownButton()`](https://dreamrs.github.io/shinyWidgets/reference/dropdownButton.md)
+  and
+  [`dropdown()`](https://dreamrs.github.io/shinyWidgets/reference/dropdown.md):
+  tooltips now work with Bootstrap 5
+  ([`dropdownButton()`](https://dreamrs.github.io/shinyWidgets/reference/dropdownButton.md)
+  threw a JavaScript error), several tooltips can be used in the same
+  page, and quotes in the title no longer break the tooltip.
+- [`verticalTabsetPanel()`](https://dreamrs.github.io/shinyWidgets/reference/vertical-tab.md):
+  menu and content are now side by side with `menuSide = "right"` (they
+  were displayed one below the other with Bootstrap 5).
+- [`shinyWidgetsGallery()`](https://dreamrs.github.io/shinyWidgets/reference/shinyWidgetsGallery.md):
+  the gallery has been rewritten, with pages by category and examples
+  for all widgets.
 
 ## shinyWidgets 0.9.1
 
