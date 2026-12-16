@@ -35,6 +35,10 @@ shinyWidgets 0.9.2
 * `multiInput()`: an update from the server triggers only one value change.
 * `autonumericInput()` no longer modifies the prototype of all Shiny input bindings.
 * `airMonthpickerInput()` and `airYearpickerInput()` keep all the classes of the input container.
+* `dropdownButton()` and `dropdown()`: tooltips now work with Bootstrap 5 (`dropdownButton()` threw a JavaScript error), several tooltips can be used in the same page, and quotes in the title no longer break the tooltip.
+* `verticalTabsetPanel()`: menu and content are now side by side with `menuSide = "right"` (they were displayed one below the other with Bootstrap 5).
+* `shinyWidgetsGallery()`: the gallery has been rewritten, with pages by category and examples for all widgets.
+
 
 shinyWidgets 0.9.1
 ======================
